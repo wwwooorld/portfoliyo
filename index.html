@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jahongir</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+            color: #191820;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .div-menu {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            background: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.3s ease;
+        }
+
+        .logo h1 a {
+            text-decoration: none;
+            font-size: 48px;
+            font-weight: bold;
+            color: #333;
+            transition: color 0.3s ease;
+        }
+
+        .menu {
+            list-style: none;
+            display: flex;
+            gap: 15px;
+            padding: 0;
+            margin: 0;
+        }
+
+        .menu li {
+            display: inline;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        .menu a:hover {
+            color: #007bff;
+        }
+
+        .theme {
+            cursor: pointer;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .d1 img {
+            border-radius: 50%;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .d1 img:hover {
+            box-shadow: 0 0 10px 3px rgba(255, 215, 0, 0.8);
+        }
+
+        .d2 img {
+            border-radius: 50%;
+            background-color: white; /* Добавляем белый фон */
+            transition: background-color 0.3s ease;
+        }
+
+        .d2 img:hover {
+            box-shadow: 0 0 10px 3px rgba(255, 215, 0, 0.8);
+        }
+
+        .profile-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin-top: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        h3 {
+            margin-top: 20px;
+            color: #191820;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="div-menu container" id="menu">
+        <div class="logo">
+            <h1><a href="index.html" id="logo-text">J</a></h1>
+        </div>
+        <ul class="menu">
+            <li><a href="about.html" class="menu-item">About</a></li>
+            <li><a href="skills.html" class="menu-item">Skills</a></li>
+            <li><a href="portfolio.html" class="menu-item">Portfolio</a></li>
+            <li><a href="contacts.html" class="menu-item">Contacts</a></li>
+            <li><a href="Found an error.html" class="menu-item">Found an error?</a></li>
+        </ul>
+        <div class="theme" onclick="changetheme()">
+            <div class="d1" id="sunid">
+                <img width="30" height="30" src="https://img.icons8.com/ios-glyphs/30/sun--v1.png" alt="sun icon" />
+            </div>
+            <div class="d2" id="moonid" style="display: none;">
+                <img width="30" height="30" src="https://img.icons8.com/ios-glyphs/30/do-not-disturb-2.png" alt="moon icon" />
+            </div>
+        </div>
+    </div>
+
+    <h3 class="text">Hi! I'm Jahongir, an IT specialist with experience in HTML, CSS, and JavaScript.</h3>
+    <img class="profile-image" src="https://sun9-48.userapi.com/impg/c855720/v855720454/179826/KcSIUIWjBoc.jpg?size=763x400&quality=96&sign=9673c6bbecac8c57a24baa0993fdc5e1&c_uniq_tag=mUE-TzJ4I0fLxQAgJr38A_U__SQ3lyJtS6IZQw4RVv0&type=album" alt="Jahongir's photo">
+
+    <script>
+        function changetheme() {
+            const body = document.body;
+            const textElements = document.querySelectorAll("h1, h3, p, .text, .menu a");
+            const sunIcon = document.getElementById("sunid");
+            const moonIcon = document.getElementById("moonid");
+            const menu = document.getElementById("menu");
+            const logoText = document.getElementById("logo-text");
+            const menuItems = document.querySelectorAll(".menu-item");
+
+            if (body.style.backgroundColor === "rgb(51, 51, 51)") {
+                body.style.backgroundColor = "#f4f4f4";
+                body.style.color = "#191820";
+                menu.style.backgroundColor = "white";
+                logoText.style.color = "#333";
+                menuItems.forEach(el => el.style.color = "#333");
+                textElements.forEach(el => el.style.color = "#191820");
+                sunIcon.style.display = "inline-block";
+                moonIcon.style.display = "none";
+            } else {
+                body.style.backgroundColor = "#333";
+                body.style.color = "#f4f4f4";
+                menu.style.backgroundColor = "#222";
+                logoText.style.color = "#f4f4f4";
+                menuItems.forEach(el => el.style.color = "#f4f4f4");
+                textElements.forEach(el => el.style.color = "#f4f4f4");
+                sunIcon.style.display = "none";
+                moonIcon.style.display = "inline-block";
+            }
+        }
+    </script>
+</body>
+
+</html>

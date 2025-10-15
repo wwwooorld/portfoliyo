@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Contacts</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f8f8f8;
+            color: #333;
+            padding: 20px;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            font-size: 2em;
+            color: #703e78;
+        }
+
+        .box {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .contact:hover {
+            transform: scale(1.05);
+        }
+
+        .contact img {
+            width: 40px;
+            height: 40px;
+        }
+
+        .contact a {
+            font-size: 1.2em;
+            text-decoration: none;
+            color: #333;
+            transition: color 0.3s;
+        }
+
+        .contact a:hover {
+            color: #703e78;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="contacts">
+    <h1>Contacts</h1>
+    <div class="box">
+        <div class="contact">
+            <img  src="https://img.icons8.com/ios-glyphs/60/new-post.png" alt="Email">
+            <a  target="_blank" href="mailto:wwwooorrrld@gmail.com">wwwooorrrld@gmail.com</a>
+        </div>
+
+        <div class="contact">
+            <img src="https://img.icons8.com/ios-glyphs/60/telegram-app.png" alt="Telegram">
+            <a  target="_blank" href="https://t.me/Jahongir41021081">Telegram</a>
+        </div>
+
+        <div class="contact">
+            <img src="https://img.icons8.com/ios-glyphs/60/github.png" alt="GitHub">
+            <a  target="_blank" href="https://github.com/wwwooorld/">GitHub: wwooorrrld</a>
+        </div>
+    </div>
+</div>
+</body>
+
+</html>

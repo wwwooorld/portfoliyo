@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>About</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+
+        .about-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 50px;
+        }
+
+        .container {
+            display: flex;
+            max-width: 1200px;
+            justify-content: space-between;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .carousel {
+            width: 400px;
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+            border: 3px solid #333;
+            border-radius: 15px;
+            box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .carousel-images {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .carousel img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-buttons {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+        }
+
+        .carousel-buttons button {
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            font-size: 18px;
+            border-radius: 50%;
+        }
+
+        .about-text {
+            width: 400px;
+            height: 300px;
+            overflow-y: auto;
+            border: 3px solid #333;
+            padding: 20px;
+            border-radius: 15px;
+            background-color: #f9f9f9;
+            box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="carousel">
+                <div class="carousel-images">
+                    <img src="photo_2025-03-03_20-13-49.jpg" alt="Image 1">
+                    <img src="photo_2025-03-03_20-13-58.jpg" alt="Image 2">
+                </div>
+                <div class="carousel-buttons">
+                    <button id="prev" aria-label="Previous Image">&#10094;</button>
+                    <button id="next" aria-label="Next Image">&#10095;</button>
+                </div>
+            </div>
+            <div class="about-text">
+                <h2>About Me</h2>
+                <p id="typing-text"></p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const textElement = document.getElementById("typing-text");
+            const textToType = "Hi! I'm Jahongir, an IT specialist with experience in web development. I enjoy creating modern, user-friendly interfaces, coding, and solving complex challenges.";
+            let index = 0;
+
+            function typeText() {
+                if (index < textToType.length) {
+                    textElement.textContent += textToType.charAt(index);
+                    index++;
+                    requestAnimationFrame(typeText);
+                } else {
+                    setTimeout(() => {
+                        index = 0;
+                        textElement.textContent = "";
+                        typeText();
+                    }, 3000);
+                }
+            }
+
+            typeText();
+
+            // Carousel functionality
+            const carouselImages = document.querySelector(".carousel-images");
+            const images = document.querySelectorAll(".carousel img");
+            let currentIndex = 0;
+
+            function updateCarousel() {
+                const offset = -currentIndex * 100;
+                carouselImages.style.transform = `translateX(${offset}%)`;
+            }
+
+            document.getElementById("next").addEventListener("click", function () {
+                currentIndex = (currentIndex + 1) % images.length;
+                updateCarousel();
+            });
+
+            document.getElementById("prev").addEventListener("click", function () {
+                currentIndex = (currentIndex - 1 + images.length) % images.length;
+                updateCarousel();
+            });
+
+            setInterval(() => {
+                currentIndex = (currentIndex + 1) % images.length;
+                updateCarousel();
+            }, 3000);
+        });
+    </script>
+</body>
+
+</html>
